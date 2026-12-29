@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Estadio Isla de León en 3D</title>
+<meta name="description" content="Modelo 3D interactivo del futuro Estadio Isla de León de San Fernando (Cádiz) y su entorno de Bahía Sur. Se gira, se acerca y se recorre con el ratón o el dedo, de día o al atardecer, con vistas guardadas de gradas, césped y fachadas. Debajo, dos renders y las fuentes. Maqueta virtual, visor de estadio, recreación arquitectónica.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071233);--ink:light-dark(#0a1740,#eef2ff);--soft:light-dark(#42507c,#aebbe4);--line:light-dark(#d5dcf0,#22336e);--blue:#1233a6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+#visor{position:relative;height:88vh;height:88svh;min-height:520px;background:#1c3f8f;color:#fff;overflow:hidden}
+#visor:fullscreen{height:100%}
+#lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#lienzo:active{cursor:grabbing}
+.tit{position:absolute;left:0;top:0;padding:18px 20px 40px;pointer-events:none;text-shadow:0 1px 10px #04103acc}
+.tit h1{font-size:clamp(28px,4.4vw,46px)}.tit p{margin:6px 0 0;font-weight:500}
+.mandos{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:end;pointer-events:none}
+.fila{display:flex;flex-wrap:wrap;gap:10px;max-width:100%}
+.g{display:flex;gap:2px;background:#071645e0;border-radius:10px;padding:3px;pointer-events:auto;max-width:100%;overflow-x:auto;scrollbar-width:none}.g::-webkit-scrollbar{display:none}
+button{font:600 15px/1 Barlow,system-ui,sans-serif;color:#fff;background:none;border:0;border-radius:8px;min-height:44px;padding:0 13px;cursor:pointer;white-space:nowrap;flex:none}
+button:hover{background:#ffffff22}button[aria-pressed=true]{background:#fff;color:#0c2374}button:focus-visible{outline:3px solid #ffb35c;outline-offset:-3px}
+#rotulos span{position:absolute;left:0;top:0;background:#071645e0;padding:4px 9px;border-radius:6px;font-weight:600;font-size:14px;white-space:nowrap;pointer-events:none}
+#carga{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;background:#1233a6;padding:24px}#carga p{margin:0;font-weight:600;font-size:18px}
+#barra{width:min(320px,70vw);height:6px;background:#ffffff33;border-radius:3px;overflow:hidden;margin:auto}#barra i{display:block;height:100%;width:0;background:#fff}
+.band{max-width:1240px;margin:auto;padding:clamp(32px,5vw,64px) max(4vw,16px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:18px}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}figure{margin:0}img{width:100%;height:auto;display:block;border-radius:6px}figcaption{margin-top:8px;color:var(--soft)}
+.azul{background:var(--blue);color:#fff}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px 28px;margin:0}dt{font:700 clamp(32px,4vw,46px)/1 "Barlow Semi Condensed",Barlow,sans-serif}dd{margin:6px 0 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px}.cols h3{margin:0 0 6px;font-size:19px}.cols p,.cols ul{margin:0;color:var(--soft)}.cols ul{padding-left:18px}.cols li{margin-bottom:6px}
+a{color:inherit;text-underline-offset:3px}footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+@media(max-width:700px){.mandos{padding:8px;gap:6px}.fila{gap:6px}.tit{padding:14px 16px}button{padding:0 11px}}
+</style></head><body>
+<main>
+<section id="visor" data-bytes="7576262" aria-label="Modelo 3D del estadio">
+<canvas id="lienzo" tabindex="0" aria-label="Vista 3D del estadio y su entorno"></canvas>
+<div id="rotulos" hidden></div>
+<div class="tit"><h1>Estadio Isla de León</h1><p>San Fernando, Cádiz. Arrastra para girar, rueda o pellizco para acercar.</p></div>
+<div class="mandos">
+<div class="g" role="group" aria-label="Vistas"><button id="v1" data-vista="aerea">Aérea</button><button id="v2" data-vista="bahia">Hacia la bahía</button><button id="v3" data-vista="grada">Desde la grada</button><button id="v4" data-vista="cesped">Césped</button><button id="v5" data-vista="tribuna">Tribuna</button><button id="v6" data-vista="preferencia">Fachada este</button><button id="v7" data-vista="sur">Fondo Sur</button><button id="v8" data-vista="norte">Fondo Norte</button><button id="v9" data-vista="planta">Planta</button></div>
+<div class="fila"><div class="g" role="group" aria-label="Luz"><button id="m1" data-modo="dia">Día</button><button id="m2" data-modo="tarde">Atardecer</button></div>
+<div class="g" role="group" aria-label="Opciones"><button id="techo" aria-pressed="false">Sin cubierta</button><button id="nombres" aria-pressed="false">Nombres</button><button id="girar" aria-pressed="false">Girar solo</button><button id="pantalla">Pantalla completa</button></div></div>
+</div>
+<div id="carga"><p>Cargando el estadio</p><div id="barra"><i></i></div><span id="pct"></span></div>
+</section>
+<section class="band"><h2>Los renders</h2><figure style="margin:0 0 28px"><img src="estadio_vista_alta.jpg" width="2880" height="1894" alt="El estadio visto desde lo alto, con la cubierta azul en forma de U, la tribuna del arco blanco y las pistas deportivas detrás"><figcaption>Vista alta al caer la tarde. Las palmeras de la calle y el paseo son un añadido de paisajismo solo para esta imagen.</figcaption></figure><div class="dos">
+<figure><img src="estadio_dia.jpg" width="2560" height="1440" alt="Vista aérea del estadio desde el sureste con luz dorada de atardecer, la tribuna con arco blanco y la bahía al fondo"><figcaption>Con la última luz, desde la esquina sureste.</figcaption></figure>
+<figure><img src="estadio_atardecer.jpg" width="2560" height="1440" alt="El estadio iluminado al atardecer con el sol poniéndose sobre la bahía de Cádiz"><figcaption>Puesta de sol sobre la bahía, con los focos encendidos.</figcaption></figure></div></section>
+<section class="azul"><div class="band"><h2>El modelo sale de los planos</h2><dl>
+<div><dt>7.827</dt><dd>asientos de grada colocados fila a fila; el aforo anunciado es de unos 8.000</dd></div>
+<div><dt>105 × 68 m</dt><dd>terreno de juego</dd></div>
+<div><dt>10 + 4</dt><dd>filas en los dos anillos nuevos</dd></div>
+<div><dt>18,5 m</dt><dd>altura de la cubierta sobre el césped</dd></div>
+<div><dt>12,6 M€</dt><dd>presupuesto de adjudicación, con 16 meses de plazo</dd></div></dl></div></section>
+<section class="band"><h2>Qué es exacto y qué es interpretación</h2><div class="cols">
+<div><h3>Medido</h3><ul><li>Gradas, anillos, cubierta y fachadas norte y sur, de los planos 11 y 12 del proyecto (abril de 2025) y del plano de aforo.</li><li>Posición sobre el terreno, contorno de la tribuna, calles, pistas deportivas y suelo, de la ortofoto del IGN.</li><li>Planta de los edificios vecinos, de Overture Maps.</li></ul></div>
+<div><h3>Tomado de las imágenes oficiales</h3><ul><li>Cubierta azul translúcida, pórticos azules, faldones blancos y pilares marrones.</li><li>Arco de celosía de la tribuna actual, que se conserva.</li></ul></div>
+<div><h3>Estimado</h3><ul><li>Fachada este a pie de calle, trasera de la tribuna, interiores y altura del arco de la tribuna: no salen acotados en estos planos.</li><li>Fachadas y parte de las alturas de los edificios vecinos.</li><li>Coches, árboles, desnivel fuera de la parcela y marea alta en la bahía.</li><li>El aparcamiento elevado al sur de la infografía de 2023 no está: los planos de 2025 dibujan ahí un relleno y escaleras de primera fase.</li></ul></div></div></section>
+</main>
+<footer><div class="band" style="padding-block:28px">Recreación no oficial hecha a partir de los planos. Proyecto del arquitecto Manuel Díaz Periñán para el Ayuntamiento de San Fernando. Ortofoto: PNOA, CC BY 4.0 scne.es. Cielos: Poly Haven (CC0). Edificios: Overture Maps Foundation y © colaboradores de OpenStreetMap (ODbL). Datos de la obra: <a href="https://www.diariobahiadecadiz.com/san-fernando/el-estadio-bahia-sur-empieza-su-transformacion-en-estadio-isla-de-leon-pensando-en-grande.html">Diario Bahía de Cádiz</a> y <a href="https://www.cadizdirecto.com/cadiz/bahia-sur-empieza-a-cambiar-como-avanzan-las-obras-del-nuevo-estadio-de-san-fernando">Cádiz Directo</a>.</div></footer>
+<script type="module" src="visor.js"></script>
+</body></html>
